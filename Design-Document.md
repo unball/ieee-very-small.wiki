@@ -1,0 +1,1 @@
+This page will contain all design decisions that went into the creation of our robot soccer system
