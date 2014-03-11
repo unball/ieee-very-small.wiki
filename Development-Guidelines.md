@@ -1,0 +1,1 @@
+This page will contain guidelines for all project members, including things like coding style, documentation, unit testing, version control, issue tracking and code review.
