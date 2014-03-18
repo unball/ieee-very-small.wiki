@@ -11,3 +11,4 @@ If a node is performing several tasks, the developers are allowed to break it in
 * **vision**: Processes images and extract information about the current state of the game.
 * **strategy**: Generates actions based on the state of the game.
 * **control**: Sends commands to the robots using the communication drivers.
+* **simulation**: Uses Gazebo to simulate a game for strategy validation. It communicates directly with the strategy node.
