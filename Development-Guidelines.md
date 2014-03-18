@@ -54,8 +54,8 @@ After committing, there is one last step necessary to upload your modifications 
 * **Do not add object or executable files to the project:** They are changed each time the project is compiled and will keep appearing on the commit logs.
 
 ### Recommended links:
-[Git interactive tutorial](http://try.github.io/levels/1/challenges/1)
-[GitHub for beginners](http://readwrite.com/2013/09/30/understanding-github-a-journey-for-beginners-part-1)
+* [Git interactive tutorial](http://try.github.io/levels/1/challenges/1)
+* [GitHub for beginners](http://readwrite.com/2013/09/30/understanding-github-a-journey-for-beginners-part-1)
 
 ## Issue tracking
 
