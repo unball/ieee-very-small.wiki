@@ -190,9 +190,9 @@ class MyClass : public OtherClass
 // contains the carry from the add.
 for (int i = 0; i < result->size(); i++)
 {
-  x = (x << 8) + (*result)[i];
-  (*result)[i] = x >> 1;
-  x &= 1;
+    x = (x << 8) + (*result)[i];
+    (*result)[i] = x >> 1;
+    x &= 1;
 }
 ```
 
@@ -203,6 +203,12 @@ for (int i = 0; i < result->size(); i++)
 ```
 
 ## Unit testing
+Unit tests are small, simple tests written by the developer while writing a particular class or function.  Each individual test exercises a class method or function using a set of “interesting” inputs.  The objective is to verify that the class method or function being tested produces the correct state changes or output for the provided set of inputs.
+
+All “interesting” or “non-trivial” class methods and functions should have an associated unit test according to the guidelines noted in this document.
+
+Use gtest and rostest.
+Put <test> tags in the launch file
 
 ## Version control
 It is not easy to develop software with many people in a team: everyone needs to be working (preferably) on the same version, and, sometimes, changes across files may conflict. Also, it may be necessary to consult a previous version of a file in order to undo some changes. Therefore, it is a standard approach to use a Version Control System (VCS).
@@ -253,3 +259,7 @@ After committing, there is one last step necessary to upload your modifications 
 ## Issue tracking
 
 ## Code review
+
+## References
+Google C++ Style Guide
+CMU Tartan Racing Guidelines
