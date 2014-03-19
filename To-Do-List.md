@@ -2,6 +2,12 @@
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
 
 In progress:
-Gabriel: Create dummy_camera node, which will publish an image to a specific topic (e.g. "/camera/image_raw")
-Tcholas: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation.
-Ícaro: Finish ROS tutorials
+Gabriel:
+* Create dummy_camera node, which will publish an image to a specific topic (e.g. "/camera/image_raw")
+
+Tcholas:
+* Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation.
+* Write unit test section in the Development Guidelines.
+
+Ícaro:
+* Finish ROS tutorials
