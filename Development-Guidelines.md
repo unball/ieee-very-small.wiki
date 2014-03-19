@@ -1,13 +1,150 @@
-This page contains guidelines that all project members should follow when producing new source code for the UnBall Robot Soccer Team. These rules aims to produce consistent code, which can be easily understood and maintained.
+This page contains guidelines that all project members should follow when producing new source code for the UnBall Robot Soccer Team.
+
+Code style is definitely important to make the UnBall Robot Soccer Team software elegant, reusable, easy to understand and to maintain. It is strongly recommended that all code produced in this project follow the  suggestions below whenever applicable.
+
+These guidelines, however, are not immutable and may be changed if the developers agree and have strong reasons to do so. In this case, changes must be documented in this page and applied to all software.
+
+The most important guideline is: **be consistent** and every little thing is gonna be alright.
+
+## Language
+
+All coding, documentation, tutorials, and any other materials should be written in English. This makes the project available to a broader number of people. When necessary, material may be produced in Brazilian Portuguese (e.g. presentations in University of Brasília) with possible English translations.
 
 ## Coding style
-The most important coding style is: **be consistent**. Writing code in a consistent style makes it easier to read, hence, it is strongly recommended to follow the coding style suggestions below.
+
+### Files
+* **File and directory names:** Always lowercase with underscores, such as "vision/kinect_camera.cpp"
+* **Source files:** Should have .cpp extension. This is the file where you implement classes and functions.
+* **Header files:** Should have .h extension. This is the file where you describe classes and prototype functions for the associated .cpp file.
 
 ### Formating
 * **Identation:** Indent 4 spaces at a time and use spaces only.
-* **Line Length**: Each line should be 120 characters long.
+* **Line Length:** Each line should be 120 characters long.
+* **Whitespaces:** Avoid unnecessary whitespaces whenever possible. Follow English language conventions for spacing. Do not put space between a function name, its parenthesis, and variables. Do not put trailing spaces to align comments or variables assignments. Example:
+
+```
+void f(bool b);
+int i = 0;
+int x[] = {0}; // Robots positions
+```
+
+* **Braces:** Both opening and closing braces go to their own lines in order to keep readability. Example:
+
+```
+int main(int argc, char **argv)
+{
+
+}
+...
+if (a < b)
+{
+    // do stuff
+}
+```
+
+* **Pointer declaration:** Attach the asterisk to the variable name `int *p` instead of its type `int* p`, since C/C++ parses the pointer only to the first variable (making `int* p1, *p2, *p3, ...` necessary). 
+
+* **Header guards:** All header files must start with a `#ifndef` guard in order to avoid prevent multiple inclusion. For example, a file "unball/src/foo/bar.h" must have the guard:
+
+```
+#ifndef UNBALL_FOO_BAR_H_
+#define UNBALL_FOO_BAR_H_
+...
+#endif  // UNBALL_FOO_BAR_H_
+```
+
+* **Names of includes:** Header files should be listed as descendants of the project's source directory. C and C++ libraries should be included using `#include <>` whereas project's libraries should use `#include ""`. For example, "unball/src/base/logging.h" should be included as `#include "base/logging.h"`
+
+* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies: Associated header file, C library, C++ library, other libraries' .h, UnBall's .h, module's h.  Example for a file "unball/src/foo/public/fooserver.cpp":
+
+```
+#include "foo/public/fooserver.h"
+
+#include <sys/types.h>
+#include <unistd.h>
+#include <hash_map>
+#include <vector>
+
+#include "base/basictypes.h"
+#include "base/commandlineflags.h"
+#include "foo/public/bar.h"
+```
+
+* **Single-line conditionals and loops:** Braces should be omitted if the block has only one line. However, a if-else that any condition have more than one line must use braces Example:
+
+```
+if (x < 0)
+    x = 0;
+...
+if (x < 0)
+    x = 0;
+else if (x > 10)
+    x = 10;
+...
+if (x < 0)
+{
+    x = 0;
+}
+else if (x > 10)
+{
+    x = 10;
+    std::cout << x << std::endl;
+}
+...
+for (int i = 0; i < 10; ++i)
+    std::cout << i << std::endl;
+```
+
+* **Switch-cases:** The cases must have one level of indentation and its procedures another level. Always use break statements in all cases and indent it in two levels as well. Include a default condition (which may print a warning or raise an error, for instance). Example:
+
+```
+switch (bar)
+{
+    case 0:
+        ++bar;
+        break;
+    case 1:
+        --bar;
+        break;
+    default:
+        std::cout << "Error: bar case not found." << std::endl;
+        break;
+}
+```
+
+* **Classes:** Define the public methods first, then the private attributes. Write getters and setters to the attributes when necessary. Use half-indentation for the `public:` and `private:` keywords. Empty methods may be inlined.
+
+```
+class MyClass : public OtherClass
+{
+  public:
+    MyClass();
+    explicit MyClass(int var);
+    ~MyClass() {}
+
+    void SomeFunction();
+
+  private:
+    bool SomeInternalFunction();
+
+    int some_var_;
+    int some_other_var_;
+};
+```
+
+### Naming
+* **Class:** Should be cased starting with capital letter. Usually, classes names are composed by nouns. Example: `class Robot`
+* **Class variables:** Should be lowercase with underscores, including a trailing underscore. Example: `float wheel_size_`
+* **Function and methods:** Should be cased starting with lowercase. All functions and methods perform actions, therefore, their names must explicitly explain what it produces. Start with a verb, such as `get`, `set`, `has`, `is`, `calculate` etc. Example: `float calculateAreaOfCircle(float radius)`
+* **Variables:** Should be lowercase with underscores. Example: `int game_state`
+* **Constants:** Should be uppercase with underscores. Example: `#define NUM_PLAYERS 6`
+* **Mnemonic names:** Names should be meaningful and easy to understand. Avoid variable names with only one letter unless it is a iteration counter `i`, `j` or `k`. Avoid abbreviations such as `int n_rqst` instead of `int num_request` unless it is widely used and its meaning is well-known, such as `num`, `msg`, `cpu` etc.
+
+### ROS integration
+* **Use rosconsole for output:** Do not use `printf` or `std::cout`. Example: `ROS_INFO("Testing");`
 
 ## Documentation
+* **Code must be documented:** Undocumented code, however functional it may be, cannot be maintained. Use Doxygen to auto-document our code with rosdoc.
 
 ## Unit testing
 
