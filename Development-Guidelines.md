@@ -143,8 +143,64 @@ class MyClass : public OtherClass
 ### ROS integration
 * **Use rosconsole for output:** Do not use `printf` or `std::cout`. Example: `ROS_INFO("Testing");`
 
-## Documentation
+## Comments and documentation
 * **Code must be documented:** Undocumented code, however functional it may be, cannot be maintained. Use Doxygen to auto-document our code with rosdoc.
+* **Files:** Every file must start with a documentation header following the standard below. .cpp files should explain the implementation details.
+
+```
+/**
+ * @file   <name of the file>
+ * @author <name of the author>
+ * @date   <date>
+ *
+ * @attention Copyright (C) 2014 UnBall Robot Soccer Team
+ *
+ * @brief  <small description of the file purpose>
+ * <detailed description which may contain examples and test cases>
+ */
+```
+
+* **Functions:** Should explain the purpose of the function, its parameters, and the expected return. Example:
+
+```
+/**
+ * a normal member taking two arguments and returning an integer value.
+ * @param a an integer argument.
+ * @param s a constant character pointer.
+ * @return The test results
+ */
+ int testMe(int a,const char *s);
+```
+
+* **Variables:** When the name of the variable does not explain its usage clearly, comment it. The first line contains a brief, followed by a more detailed description. However, usually, the variable name should be meaningful enough to not required explanations.
+
+```
+/**
+ * Keeps track of the total number of entries in the table.
+ * Used to ensure we do not go over the limit. -1 means
+ * that we don't yet know how many entries the table has.
+ */
+ int num_total_entries_;
+```
+
+* **Non-trivial implementations:** Always comment tricky workarounds that cannot be understood with one glance. This makes the work easier in the future. Example:
+
+```
+// Divide result by two, taking into account that x
+// contains the carry from the add.
+for (int i = 0; i < result->size(); i++)
+{
+  x = (x << 8) + (*result)[i];
+  (*result)[i] = x >> 1;
+  x &= 1;
+}
+```
+
+* **TODO comments:** Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. If the TODO is due to a future code review or release, make sure to specify the time or occasion when it must be finished, as in "Fix by November 2014" or "Remove when all clients can handle IplImage" for instance.
+
+```
+// TODO(matheus.v.portela@gmail.com): Use a "*" here for concatenation operator.
+```
 
 ## Unit testing
 
