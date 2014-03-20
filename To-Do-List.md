@@ -18,7 +18,6 @@ Tcholas:
 * Write unit test section in the Development Guidelines.
 
 Ícaro:
-* Finish ROS tutorials
 
 ## Done
 Simulator:
