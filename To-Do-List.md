@@ -14,10 +14,10 @@ Gabriel:
 * Create dummy_camera node, which will publish an image to a specific topic (e.g. "/camera/image_raw")
 
 Tcholas:
-* Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation.
 * Write unit test section in the Development Guidelines.
 
 Ícaro:
+* Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation.
 
 ## Done
 Simulator:
