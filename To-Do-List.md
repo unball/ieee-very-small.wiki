@@ -6,6 +6,7 @@ Strategy:
 
 Simulator:
 * Find out why the ball sinks through the ground sometimes
+* Lower the gravity center of the robots so that they dont move over time
 
 Documentation:
 
