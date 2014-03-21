@@ -196,7 +196,7 @@ for (int i = 0; i < result->size(); i++)
 }
 ```
 
-* **TODO comments:** Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. If the TODO is due to a future code review or release, make sure to specify the time or occasion when it must be finished, as in "Fix by November 2014" or "Remove when all clients can handle IplImage" for instance.
+* **TODO comments:** Use TODO comments for code that is temporary, a short-term solution, or good-enough but not perfect. The programmer that writes a TODO must include either the name or e-mail for contact. If the TODO is due to a future code review or release, make sure to specify the time or occasion when it must be finished, as in "Fix by November 2014" or "Remove when all clients can handle IplImage" for instance.
 
 ```
 // TODO(matheus.v.portela@gmail.com): Use a "*" here for concatenation operator.
@@ -205,10 +205,33 @@ for (int i = 0; i < result->size(); i++)
 ## Unit testing
 Unit tests are small, simple tests written by the developer while writing a particular class or function.  Each individual test exercises a class method or function using a set of “interesting” inputs.  The objective is to verify that the class method or function being tested produces the correct state changes or output for the provided set of inputs.
 
-All “interesting” or “non-trivial” class methods and functions should have an associated unit test according to the guidelines noted in this document.
+### Should I write a test?
+Tests are great for those interesting and non-trivial functions (don't write tests for getters and setters unless they are non-trivial, for instance). If you need any guidelines on whether a method require a test, ask yourself the following questions. If one or more have a positive answer then consider writing a test.
+1. Is it useful to have any example demonstrating the usage of this method?
+2. Are you unsure that this function will work?
+3. Are there three or more parameters?
+4. Did you spend more than 20 minutes writing this function?
+5. Is it faster to write a test case than to think whether it's worth testing or not?
 
-Use gtest and rostest.
-Put <test> tags in the launch file
+### Test guidelines
+* Start by most common errors, then go to other tests.
+* Write at least one test that shows the function working in the general case, with valid inputs.
+* Write at least one test that shows the function handling a set of invalid inputs.
+* Test boundary conditions (e.g. sort an empty list, list with single element etc).
+* Test for proper state changes and to ensure that data structures remain consistent (e.g. flags are reset appropriately based on object state).
+
+### Common boundary tests
+* Numbers: zero, extreme positive, extreme negative
+* Data structures: empty, exactly one element, maximum number of elements, duplicate elements, circular structures (that points to itself)
+* Searching: no match found, one match found, multiple matches found, everything matches
+* Pointers: valid, NULL, 0
+
+### Test framework
+
+The default test framework for the UnBall Robot Soccer Team is **gtest** integrated with **rostest**, which is included in the complete ROS installation. Tutorials and documentation are available here:
+
+* [Writing gtest](http://wiki.ros.org/gtest)
+* [Integrating tests with a ROS package](http://wiki.ros.org/rostest/Writing).
 
 ## Version control
 It is not easy to develop software with many people in a team: everyone needs to be working (preferably) on the same version, and, sometimes, changes across files may conflict. Also, it may be necessary to consult a previous version of a file in order to undo some changes. Therefore, it is a standard approach to use a Version Control System (VCS).
@@ -261,5 +284,5 @@ After committing, there is one last step necessary to upload your modifications 
 ## Code review
 
 ## References
-Google C++ Style Guide
-CMU Tartan Racing Guidelines
+* [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
+* CMU Tartan Racing Guidelines
