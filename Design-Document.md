@@ -1,6 +1,18 @@
 This page will contain all design decisions that went into the creation of our robot soccer system
 
-# Project structure
+## Required software
+* **[Ubuntu 12.04+](http://www.ubuntu.com/):** This operating system was chosen given the simple install interface (if anything goes wrong, it's easy to completely reinstall the system) and availability of programming tools.
+* **[ROS Hydro Full](http://www.ros.org/):** Chosen as the robot framework that will provide communication, simulation, logging and other features.
+* **[OpenCV 2.4.8](http://opencv.org/):** Default the computer vision library due to its performance.
+* **[Gazebo 1.9.3](http://gazebosim.org/wiki/Main_Page):** Default simulator for validating strategy code.
+* **[Libfreenect](http://openkinect.org/wiki/Main_Page):** Kinect camera and depth sensor driver. Although OpenNI provides more functionality, since Apple bought its developer, PrimeSense, the software should go down by April 2014. Therefore, libfreenect was chosen thinking in the future development.
+
+### ROS packages
+* [vision_opencv](http://wiki.ros.org/vision_opencv): Integration with OpenCV
+* [gazebo_ros_pkgs](http://wiki.ros.org/gazebo_ros_pkgs): Integration with Gazebo
+* [freenect_stack](http://wiki.ros.org/freenect_stack): Integration with Libfreenect
+
+## Project structure
 
 The project is composed by several ROS nodes, each one executing one specific task. The nodes communicate to each other by publishing ROS topics and subscribing to them.
 
