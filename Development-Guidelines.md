@@ -156,6 +156,7 @@ class MyClass : public OtherClass
  * @attention Copyright (C) 2014 UnBall Robot Soccer Team
  *
  * @brief  <small description of the file purpose>
+ *
  * <detailed description which may contain examples and test cases>
  */
 ```
