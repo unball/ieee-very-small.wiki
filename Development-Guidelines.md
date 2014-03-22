@@ -15,7 +15,7 @@ All coding, documentation, tutorials, and any other materials should be written 
 ### Files
 * **File and directory names:** Always lowercase with underscores, such as "vision/kinect_camera.cpp"
 * **Source files:** Should have .cpp extension. This is the file where you implement classes and functions.
-* **Header files:** Should have .h extension. This is the file where you describe classes and prototype functions for the associated .cpp file.
+* **Header files:** Should have .hpp extension. This is the file where you describe classes and prototype functions for the associated .cpp file.
 
 ### Formating
 * **Identation:** Indent 4 spaces at a time and use spaces only.
