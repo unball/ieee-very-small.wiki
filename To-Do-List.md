@@ -13,7 +13,6 @@ Documentation:
 ## In progress:
 
 Gabriel:
-* Modify dummy_camera node so that it publishes a video to a specific topic (e.g. "/camera/image_raw") instead of a single image.
 
 Tcholas:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
@@ -22,6 +21,9 @@ Tcholas:
 * Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation.
 
 ## Done
+Vision:
+* Create the dummy_camera node, wich loads a video file and publishes it on the /camera/raw_image topic.
+
 Simulator:
 * Model the field, the robot, and the ball on Gazebo SDF files.
 
