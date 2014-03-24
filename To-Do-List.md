@@ -13,7 +13,7 @@ Documentation:
 ## In progress:
 
 Gabriel:
-* Create dummy_camera node, which will publish an image to a specific topic (e.g. "/camera/image_raw")
+* Modify dummy_camera node so that it publishes a video to a specific topic (e.g. "/camera/image_raw") instead of a single image.
 
 Tcholas:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
