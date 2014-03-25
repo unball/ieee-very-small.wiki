@@ -1,5 +1,6 @@
 ## Pending:
 Vision:
+* Get image from Dummy Camera
 
 Strategy:
 * Get real information from Vision as soon as it is created
@@ -16,7 +17,6 @@ Gabriel:
 * Create test for the dummy_camera module, which prints the images transmitted on the screen
 
 Tcholas:
-* Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
 
 Ícaro:
 * Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
@@ -24,6 +24,7 @@ Tcholas:
 ## Done
 Vision:
 * Create the dummy_camera node, wich loads a video file and publishes it on the /camera/raw_image topic
+* Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
 
 Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
