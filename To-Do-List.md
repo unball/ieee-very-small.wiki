@@ -21,13 +21,13 @@ Documentation:
 ## In progress:
 
 Gabriel:
-* Create test for the dummy_camera module, which prints the images transmitted on the screen
+* Dummy Camera: Create test for the dummy_camera module, which prints the images transmitted on the screen
 
 Tcholas:
 * Dummy Camera: Get old video for test purposes
 
 Ícaro:
-* Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
+* Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
 
 ## Done
 Vision:
