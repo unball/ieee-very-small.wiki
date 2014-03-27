@@ -1,6 +1,11 @@
 ## Pending:
+Camera:
+* Write Kinect node
+* Create communication system for transmitting RGBD images
+* Record test video from Kinect (both image and depth)
+
 Vision:
-* Get image from Dummy Camera
+* Start writing vision system
 
 Strategy:
 * Get real information from Vision as soon as it is created
@@ -25,6 +30,7 @@ Tcholas:
 Vision:
 * Create the dummy_camera node, wich loads a video file and publishes it on the /camera/raw_image topic
 * Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
+* Get image from Dummy Camera
 
 Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
