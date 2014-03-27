@@ -2,13 +2,16 @@
 Camera:
 * Write Kinect node
 * Create communication system for transmitting RGBD images
+
+Dummy Camera:
+* Get old video for test purposes
 * Record test video from Kinect (both image and depth)
 
 Vision:
 * Start writing vision system
 
 Strategy:
-* Get real information from Vision as soon as it is created
+* Get real information from Vision or Simulation as soon as they are created
 
 Simulator:
 * Find out why the ball sinks through the ground sometimes
