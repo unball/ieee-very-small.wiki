@@ -4,7 +4,6 @@ Camera:
 * Create communication system for transmitting RGBD images
 
 Dummy Camera:
-* Get old video for test purposes
 * Record test video from Kinect (both image and depth)
 
 Vision:
@@ -25,6 +24,7 @@ Gabriel:
 * Create test for the dummy_camera module, which prints the images transmitted on the screen
 
 Tcholas:
+* Dummy Camera: Get old video for test purposes
 
 Ícaro:
 * Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
