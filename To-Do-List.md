@@ -18,6 +18,7 @@ Simulator:
 * Lower the gravity center of the robots so that they don't move over time
 
 Documentation:
+* Write about the messages for the project
 
 ## In progress:
 
