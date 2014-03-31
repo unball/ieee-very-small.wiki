@@ -13,7 +13,6 @@ This page will contain all design decisions that went into the creation of our r
 * [freenect_stack](http://wiki.ros.org/freenect_stack): Integration with Libfreenect
 
 ## Project structure
-
 The project is composed by several ROS nodes, each one executing one specific task. The nodes communicate to each other by publishing ROS topics and subscribing to them.
 
 If a node is performing several tasks, the developers are allowed to break it into two or more pieces as long as it does not require to restructure other nodes.
@@ -24,3 +23,17 @@ If a node is performing several tasks, the developers are allowed to break it in
 * **strategy**: Generates actions based on the state of the game.
 * **control**: Sends commands to the robots using the communication drivers.
 * **simulation**: Uses Gazebo to simulate a game for strategy validation. It communicates directly with the strategy node.
+
+Every module should have one folder, containing the node and all necessary sources and header files. For instance, the vision module may have the structure `/vision/vision_node.cpp /vision/vision.cpp /vision/vision.hpp`.
+
+### Communication scheme
+While in online operation, i.e., when working with the robots, the message flow is camera -> vision -> strategy -> control. In offline mode, messages flow in the line strategy <-> simulation.
+
+### Messages structure
+In order to facilitate improvements and readability, each node should have its own message type instead of building workarounds with standard messages. For instance, a strategy message containing robots linear and angular velocities should be
+```
+float32[6] lin_vel
+float32[6] rot_vel
+```
+
+In contrast, one should not try appending these velocities to a string, separating by comma.
