@@ -8,7 +8,6 @@ Dummy Camera:
 * Record test video from Kinect (both image and depth)
 
 Vision:
-* Start writing vision system
 
 Strategy:
 * Get real information from Vision or Simulation as soon as they are created
@@ -25,13 +24,15 @@ Documentation:
 Gabriel:
 
 Tcholas:
+* Start writing vision system with dummy_frame and the old code
 
 Ícaro:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
 
 ## Done
 Dummy Camera:
-* Create the dummy_camera node, wich loads a video file and publishes it on the /camera/raw_image topic
+* Create the dummy_camera node, which loads a video file and publishes it on the /camera/raw_image topic
+* Create the dummy_frame node, which loads a video file and publishes its second frame on the /camera/raw_image topic
 * Get image from Dummy Camera
 * Dummy Camera: Create test for the dummy_camera module, which prints the images transmitted on the screen
 
