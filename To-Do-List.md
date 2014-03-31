@@ -23,18 +23,20 @@ Documentation:
 ## In progress:
 
 Gabriel:
-* Dummy Camera: Create test for the dummy_camera module, which prints the images transmitted on the screen
 
-Tcholas
+Tcholas:
 
 Ícaro:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
 
 ## Done
-Vision:
+Dummy Camera:
 * Create the dummy_camera node, wich loads a video file and publishes it on the /camera/raw_image topic
-* Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
 * Get image from Dummy Camera
+* Dummy Camera: Create test for the dummy_camera module, which prints the images transmitted on the screen
+
+Vision:
+* Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
 
 Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
