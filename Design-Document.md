@@ -24,10 +24,12 @@ If a node is performing several tasks, the developers are allowed to break it in
 * **control**: Sends commands to the robots using the communication drivers.
 * **simulation**: Uses Gazebo to simulate a game for strategy validation. It communicates directly with the strategy node.
 
-Every module should have one folder, containing the node and all necessary sources and header files. For instance, the vision module may have the structure `/vision/vision_node.cpp /vision/vision.cpp /vision/vision.hpp`.
+Every module should have one subdirectory in the `src` directory, containing the node and all necessary sources and header files. For instance, the vision module is in `unball/software/src/vision` and may have the files `vision_node.cpp`, `vision.cpp`, and `vision.hpp`.
 
 ### Communication scheme
-While in online operation, i.e., when working with the robots, the message flow is camera -> vision -> strategy -> control. In offline mode, messages flow in the line strategy <-> simulation.
+While in online operation, i.e., when working with the robots, the message flow is camera -> vision -> strategy -> control.
+
+In offline mode, messages flow in the pipe strategy <-> simulation.
 
 ### Messages structure
 In order to facilitate improvements and readability, each node should have its own message type instead of building workarounds with standard messages. For instance, a strategy message containing robots linear and angular velocities should be
@@ -37,3 +39,10 @@ float32[6] rot_vel
 ```
 
 In contrast, one should not try appending these velocities to a string, separating by comma.
+
+All message description files must have `.msg` extension and be placed in the `src/msg` directory.
+
+### Launch files
+It may be useful to have launch files, which can start multiple nodes at the same time. Then, for example, instead of running dummy camera, vision, and strategy one by one in different terminals, one can launch `roslaunch unball dummy_vision_strategy.launch`.
+
+All launch files must have `.launch` extension and be placed in the `src/launch` directory.
