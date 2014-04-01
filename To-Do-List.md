@@ -11,6 +11,7 @@ Vision:
 
 Strategy:
 * Get real information from Vision or Simulation as soon as they are created
+* Create game states (running, paused, field kick, goal, etc)
 
 Simulator:
 * Find out why the ball sinks through the ground sometimes
