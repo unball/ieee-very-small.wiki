@@ -21,9 +21,10 @@ Documentation:
 ## In progress:
 
 Gabriel:
+* Start writing vision system with dummy_frame and the old code
 
 Tcholas:
-* Start writing vision system with dummy_frame and the old code
+* Start writing simulation system
 
 Ícaro:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
