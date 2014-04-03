@@ -1,10 +1,7 @@
 ## Pending:
 Camera:
-* Write Kinect node
-* Create communication system for transmitting RGBD images
 
 Dummy Camera:
-* Transmit only one frame for testing purposes
 * Record test video from Kinect (both image and depth)
 
 Vision:
@@ -19,6 +16,7 @@ Simulator:
 * Lower the gravity center of the robots so that they don't move over time
 
 Documentation:
+* Write about how to install Freenect, launch freenect_launch, and get the images
 
 ## In progress:
 
@@ -32,11 +30,16 @@ Tcholas:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
 
 ## Done
+Camera:
+* Write Kinect node (using roslaunch freenect_launch freenect.launch)
+* Create communication system for transmitting RGBD images
+
 Dummy Camera:
 * Create the dummy_camera node, which loads a video file and publishes it on the /camera/raw_image topic
 * Create the dummy_frame node, which loads a video file and publishes its second frame on the /camera/raw_image topic
 * Get image from Dummy Camera
-* Dummy Camera: Create test for the dummy_camera module, which prints the images transmitted on the screen
+* Create test for the dummy_camera module, which prints the images transmitted on the screen
+* Transmit only one frame for testing purposes
 
 Vision:
 * Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
