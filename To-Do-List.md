@@ -12,8 +12,8 @@ Strategy:
 * Create constants configuration file, to be used by all nodes
 
 Simulator:
-* Find out why the ball sinks through the ground sometimes
-* Lower the gravity center of the robots so that they don't move over time
+* Understand how the differential controller works
+* Implement communication between strategy and simulator
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
@@ -49,6 +49,7 @@ Strategy:
 
 Simulator:
 * Model the field, the robot, and the ball on Gazebo SDF files
+* Lower the gravity center of the robots so that they don't move over time
 
 Documentation:
 * Write unit test section in the Development Guidelines
