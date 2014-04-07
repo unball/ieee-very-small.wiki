@@ -24,7 +24,7 @@ Gabriel:
 * Start writing vision system with dummy_frame and the old code
 
 Tcholas:
-* Start writing simulation system
+* Try [this approach](http://answers.ros.org/question/58329/how-can-i-simulate-dynamixel-arm-in-gazebo/) to implement a controller to the robots
 
 Ícaro:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
