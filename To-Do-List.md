@@ -12,8 +12,8 @@ Strategy:
 * Create constants configuration file, to be used by all nodes
 
 Simulator:
-* Understand how the differential controller works
 * Implement communication between strategy and simulator
+* Figure out why "linear x" makes the robots turn and "angular z" makes them move.
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
@@ -24,7 +24,7 @@ Gabriel:
 * Start writing vision system with dummy_frame and the old code
 
 Tcholas:
-* Try [this approach](http://answers.ros.org/question/58329/how-can-i-simulate-dynamixel-arm-in-gazebo/) to implement a controller to the robots
+* Control each robot independently
 
 Ícaro:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
@@ -50,6 +50,8 @@ Strategy:
 Simulator:
 * Model the field, the robot, and the ball on Gazebo SDF files
 * Lower the gravity center of the robots so that they don't move over time
+* Try [this approach](http://answers.ros.org/question/58329/how-can-i-simulate-dynamixel-arm-in-gazebo/) to implement a controller to the robots
+* Understand how the differential controller works
 
 Documentation:
 * Write unit test section in the Development Guidelines
