@@ -5,12 +5,11 @@ Dummy Camera:
 * Record test video from Kinect (both image and depth)
 
 Vision:
+* Publish the complete robots pose (x, y and theta) instead of just x
 
 Strategy:
-* Get real information from Vision or Simulation as soon as they are created
 * Create game states (running, paused, field kick, goal, etc)
 * Create constants configuration file, to be used by all nodes
-* Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move.
@@ -45,6 +44,8 @@ Vision:
 
 Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
+* Get real information from Vision or Simulation as soon as they are created
+* Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
 
 Simulator:
 * Model the field, the robot, and the ball on Gazebo SDF files
