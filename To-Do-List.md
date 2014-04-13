@@ -20,6 +20,7 @@ Simulator:
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
+* Write how to define logical functions (must return a bool value, etc) and program based on logical states
 
 ## In progress:
 
