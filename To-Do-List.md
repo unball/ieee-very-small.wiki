@@ -9,18 +9,18 @@ Vision:
 
 Strategy:
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
-* Make look at function, to turn a robot orientation to a specific (x, y) coordinate
-* Make go to function, to move a robot to a specific (x, y) coordinate 
 * Create game states (running, paused, field kick, goal, etc)
 * Create constants configuration file, to be used by all nodes
+* Create a method to decide with action to use with each robot
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
 * Rotate robots 0, 1 and 2 in 180 degrees to make them look to the opponents field
+* Make go to function, to move a robot to a specific (x, y) coordinate 
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
-* Write how to define logical functions (must return a bool value, etc) and program based on logical states
+* Write about how the robot methods should be written (state machine with two methods, one to initialize variables and another to execute the action)
 
 ## In progress:
 
@@ -28,9 +28,9 @@ Gabriel:
 * Start writing vision system with dummy_frame and the old code
 
 Tcholas:
+* Make look at function, to turn a robot orientation to a specific (x, y) coordinate
 
 Ícaro:
-* Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
 
 ## Done
 Camera:
@@ -53,6 +53,7 @@ Strategy:
 * Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
 
 Simulator:
+* Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
 * Model the field, the robot, and the ball on Gazebo SDF files
 * Lower the gravity center of the robots so that they don't move over time
 * Try [this approach](http://answers.ros.org/question/58329/how-can-i-simulate-dynamixel-arm-in-gazebo/) to implement a controller to the robots
