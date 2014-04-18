@@ -17,7 +17,6 @@ Strategy:
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
-* Rotate robots 0, 1 and 2 in 180 degrees to make them look to the opponents field
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
@@ -62,6 +61,7 @@ Simulator:
 * Understand how the differential controller works
 * Control each robot independently
 * Implement communication between strategy and simulator
+* Rotate robots 0, 1 and 2 in 180 degrees to make them look to the opponents field
 
 Documentation:
 * Write unit test section in the Development Guidelines
