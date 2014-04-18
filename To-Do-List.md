@@ -16,7 +16,7 @@ Strategy:
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
 * Rotate robots 0, 1 and 2 in 180 degrees to make them look to the opponents field
-* Make go to function, to move a robot to a specific (x, y) coordinate 
+* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
@@ -28,7 +28,7 @@ Gabriel:
 * Start writing vision system with dummy_frame and the old code
 
 Tcholas:
-* Make look at function, to turn a robot orientation to a specific (x, y) coordinate
+* Make go to function, to move a robot to a specific (x, y) coordinate
 
 Ícaro:
 
@@ -51,6 +51,7 @@ Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
 * Get real information from Vision or Simulation as soon as they are created
 * Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
+* Make look at function, to turn a robot orientation to a specific (x, y) coordinate
 
 Simulator:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
