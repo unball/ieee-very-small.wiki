@@ -8,15 +8,16 @@ Vision:
 * Publish the complete robots pose (x, y and theta) instead of just x
 
 Strategy:
+* Create goTo method, which makes the robot go to a specific (x, y) coordinate
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
 * Create game states (running, paused, field kick, goal, etc)
 * Create constants configuration file, to be used by all nodes
 * Create a method to decide with action to use with each robot
+* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
 * Rotate robots 0, 1 and 2 in 180 degrees to make them look to the opponents field
-* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
 
 Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
