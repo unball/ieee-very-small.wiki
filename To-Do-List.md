@@ -8,12 +8,10 @@ Vision:
 * Publish the complete robots pose (x, y and theta) instead of just x
 
 Strategy:
-* Create goTo method, which makes the robot go to a specific (x, y) coordinate
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
 * Create game states (running, paused, field kick, goal, etc)
 * Create constants configuration file, to be used by all nodes
-* Create a method to decide with action to use with each robot
-* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
+* Create a strategy method to decide with action to use with each robot
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
@@ -28,7 +26,7 @@ Gabriel:
 * Start writing vision system with dummy_frame and the old code
 
 Tcholas:
-* Make go to function, to move a robot to a specific (x, y) coordinate
+* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
 
 Ícaro:
 
@@ -52,6 +50,7 @@ Strategy:
 * Get real information from Vision or Simulation as soon as they are created
 * Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
 * Make look at function, to turn a robot orientation to a specific (x, y) coordinate
+* Make go to function, to move a robot to a specific (x, y) coordinate
 
 Simulator:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
