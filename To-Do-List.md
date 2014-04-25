@@ -11,7 +11,7 @@ Strategy:
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
 * Create game states (running, paused, field kick, goal, etc)
 * Create constants configuration file, to be used by all nodes
-* Create a strategy method to decide with action to use with each robot
+* Create a strategy method to decide with play to use with each robot
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
@@ -26,7 +26,7 @@ Gabriel:
 * Start writing vision system with dummy_frame and the old code
 
 Tcholas:
-* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
+* Make action_controller use less internal variables
 
 Ícaro:
 
@@ -51,6 +51,7 @@ Strategy:
 * Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
 * Make look at function, to turn a robot orientation to a specific (x, y) coordinate
 * Make go to function, to move a robot to a specific (x, y) coordinate
+* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
 
 Simulator:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
