@@ -11,7 +11,7 @@ Strategy:
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
 * Create game states (running, paused, field kick, goal, etc)
 * Create constants configuration file, to be used by all nodes
-* Create a strategy method to decide with play to use with each robot
+* Make action_controller use less internal variables
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
@@ -23,10 +23,10 @@ Documentation:
 ## In progress:
 
 Gabriel:
-* Start writing vision system with dummy_frame and the old code
+* Record Kinect video
 
 Tcholas:
-* Make action_controller use less internal variables
+* Create a strategy method to decide with play to use with each robot
 
 Ícaro:
 
@@ -44,6 +44,7 @@ Dummy Camera:
 
 Vision:
 * Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
+* Start writing vision system with dummy_frame and the old code
 
 Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
