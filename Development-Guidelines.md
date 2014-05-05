@@ -15,7 +15,7 @@ All coding, documentation, tutorials, and any other materials should be written 
 ### Files
 * **File and directory names:** Always lowercase with underscores, such as "vision/kinect_camera.cpp"
 * **Source files:** Should have .cpp extension. This is the file where you implement classes and functions.
-* **Header files:** Should have .hpp extension. This is the file where you describe classes and prototype functions for the associated .cpp file. Based on these discussions ([1](http://www.cplusplus.com/forum/beginner/5882/, [2](http://stackoverflow.com/questions/152555/h-or-hpp-for-your-class-definitions), and [3](http://stackoverflow.com/questions/5171502/c-vs-cc-vs-cpp-vs-hpp-vs-h-vs-cxx)) and on internal discussions by the development team, we agreed to use .hpp for C++ pure headers and .h for C pure/compatible headers.
+* **Header files:** Should have .hpp extension. This is the file where you describe classes and prototype functions for the associated .cpp file. Based on these discussions ([1](http://www.cplusplus.com/forum/beginner/5882/), [2](http://stackoverflow.com/questions/152555/h-or-hpp-for-your-class-definitions), and [3](http://stackoverflow.com/questions/5171502/c-vs-cc-vs-cpp-vs-hpp-vs-h-vs-cxx)) and on internal discussions by the development team, we agreed to use .hpp for C++ pure headers and .h for C pure/compatible headers.
 
 ### Formating
 * **Identation:** Indent 4 spaces at a time and use spaces only.
