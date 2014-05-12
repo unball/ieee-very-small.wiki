@@ -10,8 +10,17 @@ Vision:
 Strategy:
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
 * Create game states (running, paused, field kick, goal, etc)
-* Create constants configuration file, to be used by all nodes
+** Create 2 states that define the position of the robots in the beginning of the game and after each goal (one state for when you have the ball, and one for when you dont) 
+* In the class PlayController, create methods to deal with the mutex (lock, unlock, islocked)
+* Make the strategy control the plays by the array play_set_ (switch its name for play_list_), which is not found in the class PlayController
+* Create an abstract class Play of which the different plays will inherit from
+** Create multiple plays
+*** Move to initial position in case your team have the ball
+*** Move to initial position in case your team dont have the ball
 * Make action_controller use less internal variables
+** Make the PlayController choose from those new classes the play the strategy wants
+* In the class ActionController, create the action goToBall (remember to get the ball position all the time)
+* In the class ActionController, create the action to Kick the ball
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
@@ -26,9 +35,11 @@ Gabriel:
 * Record Kinect video
 
 Tcholas:
-* Create a strategy method to decide with play to use with each robot
+* Create constants configuration file, to be used by all nodes
 
 Ícaro:
+* Push the class Point again
+* Verify the whole code to unity methods such as SetX() + SetY() = SetPosition()
 
 ## Done
 Camera:
