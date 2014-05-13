@@ -38,7 +38,7 @@ Tcholas:
 * Create constants configuration file, to be used by all nodes
 
 Ícaro:
-* Verify the whole code to unity methods such as SetX() + SetY() = SetPosition()
+* Create an abstract class Play of which the different plays will inherit from
 
 ## Done
 Camera:
