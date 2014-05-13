@@ -38,7 +38,6 @@ Tcholas:
 * Create constants configuration file, to be used by all nodes
 
 Ícaro:
-* Push the class Point again
 * Verify the whole code to unity methods such as SetX() + SetY() = SetPosition()
 
 ## Done
