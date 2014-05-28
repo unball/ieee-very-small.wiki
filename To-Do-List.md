@@ -8,17 +8,8 @@ Vision:
 * Publish the complete robots pose (x, y and theta) instead of just x
 
 Strategy:
+* Create constants configuration file, to be used by all nodes
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
-* Create game states (running, paused, field kick, goal, etc)
-** Create 2 states that define the position of the robots in the beginning of the game and after each goal (one state for when you have the ball, and one for when you dont) 
-* In the class PlayController, create methods to deal with the mutex (lock, unlock, islocked)
-* Make the strategy control the plays by the array play_set_ (switch its name for play_list_), which is not found in the class PlayController
-* Create an abstract class Play of which the different plays will inherit from
-** Create multiple plays
-*** Move to initial position in case your team have the ball
-*** Move to initial position in case your team dont have the ball
-* Make action_controller use less internal variables
-** Make the PlayController choose from those new classes the play the strategy wants
 * In the class ActionController, create the action goToBall (remember to get the ball position all the time)
 * In the class ActionController, create the action to Kick the ball
 
@@ -35,7 +26,7 @@ Gabriel:
 * Record Kinect video
 
 Tcholas:
-* Create constants configuration file, to be used by all nodes
+* Create 2 states that define the position of the robots in the beginning of the game and after each goal (one state for when you have the ball, and one for when you dont) 
 
 Ícaro:
 * Create an abstract class Play of which the different plays will inherit from
@@ -62,7 +53,13 @@ Strategy:
 * Change from "rot_vel" to "ang_vel" (make it linear and angular velocities)
 * Make look at function, to turn a robot orientation to a specific (x, y) coordinate
 * Make go to function, to move a robot to a specific (x, y) coordinate
-* Create play class, which will serve as an intermediate layer between a strategy tatic and a robot move
+* Create play class, which will serve as an intermediate layer between a strategy tactic and a robot move
+* Create game states (running, paused, field kick, goal, etc)
+* In the class PlayController, create methods to deal with the mutex (lock, unlock, islocked)
+* Make the strategy control the plays by the array play_set_ (switch its name for play_list_), which is not found in the class PlayController
+* Create an abstract class Play of which the different plays will inherit from
+* Make the PlayController choose from those new classes the play the strategy wants
+* Make action_controller use less internal variables
 
 Simulator:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
