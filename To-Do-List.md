@@ -12,7 +12,6 @@ Strategy:
 * Discretize linear and angular velocity in 5 (?) levels (positive and negative)
 * In the class ActionController, create the action goToBall (remember to get the ball position all the time)
 * In the class ActionController, create the action to Kick the ball
-* Implement collision detection and avoidance
 
 Simulator:
 * Figure out why "linear x" makes the robots turn and "angular z" makes them move
@@ -27,6 +26,7 @@ Gabriel:
 * Record Kinect video
 
 Tcholas:
+* Implement collision detection and avoidance
 
 Ícaro:
 
