@@ -27,7 +27,6 @@ Gabriel:
 * Record Kinect video
 
 Tcholas:
-* Create 2 states that define the position of the robots in the beginning of the game and after each goal (one state for when you have the ball, and one for when you dont) 
 
 Ícaro:
 
@@ -60,6 +59,7 @@ Strategy:
 * Create an abstract class Play of which the different plays will inherit from
 * Make the PlayController choose from those new classes the play the strategy wants
 * Make action_controller use less internal variables
+* Create 2 states that define the position of the robots in the beginning of the game and after each goal (one state for when you have the ball, and one for when you dont) 
 
 Simulator:
 * Simulation: Create a simulation node, which will have a Gazebo plugin for controlling the robots and publish the state of the simulation
