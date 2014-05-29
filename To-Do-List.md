@@ -30,7 +30,6 @@ Tcholas:
 * Create 2 states that define the position of the robots in the beginning of the game and after each goal (one state for when you have the ball, and one for when you dont) 
 
 Ícaro:
-* Create an abstract class Play of which the different plays will inherit from
 
 ## Done
 Camera:
