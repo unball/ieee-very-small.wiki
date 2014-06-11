@@ -21,6 +21,10 @@ Documentation:
 * Write about how to install Freenect, launch freenect_launch, and get the images
 * Write about how the robot methods should be written (state machine with two methods, one to initialize variables and another to execute the action)
 
+Hardware:
+* Verify with George whether the motors have arrived
+* Check with George how the electronic board project is going
+
 ## In progress:
 
 Gabriel:
