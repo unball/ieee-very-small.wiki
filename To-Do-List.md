@@ -5,7 +5,6 @@ Dummy Camera:
 
 Vision:
 * Publish the complete robots pose (x, y and theta) instead of just x
-* Segment the field
 * Write auto-calibration method
 * Segment robots
 * Identify robots
@@ -31,7 +30,7 @@ Hardware:
 ## In progress:
 
 Gabriel:
-* Record Kinect video
+* Segment the field
 
 Tcholas:
 * Implement collision detection and avoidance
@@ -54,6 +53,7 @@ Dummy Camera:
 Vision:
 * Create vision node, which will subscribe to the camera topic, process the image, and publish important information about the robots, the ball, and the game in general (e.g. "/vision/robots_info")
 * Start writing vision system with dummy_frame and the old code
+* Record Kinect video
 
 Strategy:
 * Create strategy node, which will subscribe to either the vision topic or the simulation topic and define the robots behaviour, publishing velocities in a topic (e.g. "/strategy/robots_velocities")
