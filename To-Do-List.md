@@ -2,10 +2,13 @@
 Camera:
 
 Dummy Camera:
-* Record test video from Kinect (both image and depth)
 
 Vision:
 * Publish the complete robots pose (x, y and theta) instead of just x
+* Segment the field
+* Write auto-calibration method
+* Segment robots
+* Identify robots
 
 Strategy:
 * Create constants configuration file, to be used by all nodes
@@ -39,6 +42,7 @@ Tcholas:
 Camera:
 * Write Kinect node (using roslaunch freenect_launch freenect.launch)
 * Create communication system for transmitting RGBD images
+* Record test video from Kinect (both image and depth)
 
 Dummy Camera:
 * Create the dummy_camera node, which loads a video file and publishes it on the /camera/raw_image topic
