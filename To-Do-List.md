@@ -22,8 +22,8 @@ Documentation:
 * Write about how the robot methods should be written (state machine with two methods, one to initialize variables and another to execute the action)
 
 Hardware:
-* Verify with George whether the motors have arrived
-* Check with George how the electronic board project is going
+* Search for 3D printers in Brasília
+* Study how to design with SolidWorks for 3D printers
 
 ## In progress:
 
