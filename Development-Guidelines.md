@@ -137,7 +137,7 @@ class MyClass : public OtherClass
 * **Class variables:** Should be lowercase with underscores, including a trailing underscore. Example: `float wheel_size_`
 * **Function and methods:** Should be cased starting with lowercase. All functions and methods perform actions, therefore, their names must explicitly explain what it produces. Start with a verb, such as `get`, `set`, `has`, `is`, `calculate` etc. Example: `float calculateAreaOfCircle(float radius)`
 * **Variables:** Should be lowercase with underscores. Example: `int game_state`
-* **Constants:** Should be uppercase with underscores. Example: `#define NUM_PLAYERS 6`
+* **Constants:** Should be uppercase with underscores. Example: `#define NUM_PLAYERS 6` or `const static int MY_CONSTANT = 1000;`
 * **Mnemonic names:** Names should be meaningful and easy to understand. Avoid variable names with only one letter unless it is a iteration counter `i`, `j` or `k`. Avoid abbreviations such as `int n_rqst` instead of `int num_request` unless it is widely used and its meaning is well-known, such as `num`, `msg`, `cpu` etc.
 
 ### ROS integration
