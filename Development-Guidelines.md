@@ -13,9 +13,14 @@ All coding, documentation, tutorials, and any other materials should be written 
 ## Coding style
 
 ### Files
-* **File and directory names:** Always lowercase with underscores, such as "vision/kinect_camera.cpp"
 * **Source files:** Should have .cpp extension. This is the file where you implement classes and functions.
 * **Header files:** Should have .hpp extension. This is the file where you describe classes and prototype functions for the associated .cpp file. Based on these discussions ([1](http://www.cplusplus.com/forum/beginner/5882/), [2](http://stackoverflow.com/questions/152555/h-or-hpp-for-your-class-definitions), and [3](http://stackoverflow.com/questions/5171502/c-vs-cc-vs-cpp-vs-hpp-vs-h-vs-cxx)) and on internal discussions by the development team, we agreed to use .hpp for C++ pure headers and .h for C pure/compatible headers.
+
+### Directories
+* **src/:** Source files
+* **include/:** Header files
+* **include/impl/:** Templated implementation files
+* **Directory names:** Always lowercase with underscores, such as "vision/kinect_camera.cpp"
 
 ### Formating
 * **Identation:** Indent 4 spaces at a time and use spaces only.
@@ -134,7 +139,7 @@ class MyClass : public OtherClass
 
 ### Naming
 * **Class:** Should be cased starting with capital letter. Usually, classes names are composed by nouns. Example: `class Robot`
-* **Class variables:** Should be lowercase with underscores, including a trailing underscore. Example: `float wheel_size_`
+* **Class variables:** Should be lowercase with underscores, including a trailing underscore. Do not use `this->` to reference a class variable. Example: `float wheel_size_`
 * **Function and methods:** Should be cased starting with lowercase. All functions and methods perform actions, therefore, their names must explicitly explain what it produces. Start with a verb, such as `get`, `set`, `has`, `is`, `calculate` etc. Example: `float calculateAreaOfCircle(float radius)`
 * **Variables:** Should be lowercase with underscores. Example: `int game_state`
 * **Constants:** Should be uppercase with underscores. Example: `#define NUM_PLAYERS 6` or `const static int MY_CONSTANT = 1000;`
