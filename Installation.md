@@ -5,7 +5,7 @@ TODO
 TODO
 
 ## Environment variables
-Append in `~/.bashrc`
+Append to `~/.bashrc`
 
 ```
 # Sourcing ROS environment variables
