@@ -60,19 +60,20 @@ if (a < b)
 
 * **Names of includes:** Header files should be listed as descendants of the project's source directory. C and C++ libraries should be included using `#include <>` whereas project's libraries should use `#include ""`. For example, "unball/src/base/logging.h" should be included as `#include "base/logging.h"`
 
-* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies: Associated header file, C library, C++ library, other libraries' .h, UnBall's .h, module's h.  Example for a file "unball/src/foo/public/fooserver.cpp":
+* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies: Associated header file, C library, C++ library, ROS libraries, OpenCV libraries, UnBall ROS Messages' .h, module's h.  Example for a file <unball/src/foo/public/fooserver.cpp>:
 
 ```
-#include "foo/public/fooserver.h"
+#include <unball/foo/public/fooserver.h>
 
 #include <sys/types.h>
 #include <unistd.h>
 #include <hash_map>
 #include <vector>
 
-#include "base/basictypes.h"
-#include "base/commandlineflags.h"
-#include "foo/public/bar.h"
+#include <unball/ExampleMessage.h>
+#include <unball/base/basictypes.h>
+#include <unball/base/commandlineflags.h>
+#include <unball/foo/public/bar.h>
 ```
 
 * **Single-line conditionals and loops:** Braces should be omitted if the block has only one line. However, a if-else that any condition have more than one line must use braces Example:
