@@ -82,7 +82,7 @@ include/unball/foo/bar.hpp
 # rest of the code
 ```
 
-* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies. Use the following order as a reference: associated header file, C libraries, C++ libraries, ROS libraries, OpenCV libraries, UnBall ROS Messages' headers, other module's headers. Put a blank line between the header category to make it easier to maintain. Example for a file <unball/src/foo/public/fooserver.hpp>:
+* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies. Use the following order as a reference: associated header file, C libraries, C++ libraries, ROS libraries, OpenCV libraries, UnBall ROS Messages' headers, other module's headers. Put a blank line between the header category to make it easier to maintain. Example:
 
 ```
 #include <cmath>
