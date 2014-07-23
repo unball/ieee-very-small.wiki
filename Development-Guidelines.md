@@ -20,6 +20,9 @@ All coding, documentation, tutorials, and any other materials should be written 
 * **src/:** Source files
 * **include/:** Header files
 * **include/impl/:** Templated implementation files
+* **config/:** Configuration files
+* **data/:** Multimedia data, such as images, videos, music etc
+* **launch/:** ROS launch files
 * **Directory names:** Always lowercase with underscores, such as "vision/kinect_camera.cpp"
 
 ### Formating
@@ -58,19 +61,43 @@ if (a < b)
 #endif  // UNBALL_FOO_BAR_H_
 ```
 
-* **Names of includes:** Header files should be listed as descendants of the project's source directory. C and C++ libraries should be included using `#include <>` whereas project's libraries should use `#include ""`. For example, "unball/src/base/logging.h" should be included as `#include "base/logging.h"`
+* **Names of includes:** Header files should included using `#include <>`. For example, "include/unball/base/logging.h" should be included as `#include <unball/base/logging.h>`
 
-* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies: Associated header file, C library, C++ library, ROS libraries, OpenCV libraries, UnBall ROS Messages' .h, module's h.  Example for a file <unball/src/foo/public/fooserver.cpp>:
+* **Includes with .cpp**: Whenever a .cpp file has an associated .hpp, all the includes should go to the header file, which is the only include in the .cpp file. Example:
+
+src/foo/bar.cpp
+```
+#include <unball/foo/bar.hpp>
+...
+# rest of the code
+```
+
+include/unball/foo/bar.hpp
+```
+#include <string>
+#include <iostream>
+
+#include <ros/ros.h>
+...
+# rest of the code
+```
+
+* **Order of includes:** Include from the most general libraries to the most specific ones for readability and to avoid hidden dependencies. Use the following order as a reference: associated header file, C libraries, C++ libraries, ROS libraries, OpenCV libraries, UnBall ROS Messages' headers, other module's headers. Put a blank line between the header category to make it easier to maintain. Example for a file <unball/src/foo/public/fooserver.hpp>:
 
 ```
-#include <unball/foo/public/fooserver.h>
-
+#include <cmath>
 #include <sys/types.h>
 #include <unistd.h>
+
 #include <hash_map>
 #include <vector>
 
+#include <ros/ros.h>
+
+#include <opencv2/opencv.hpp>
+
 #include <unball/ExampleMessage.h>
+
 #include <unball/base/basictypes.h>
 #include <unball/base/commandlineflags.h>
 #include <unball/foo/public/bar.h>
