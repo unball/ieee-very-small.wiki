@@ -50,7 +50,9 @@ if (a < b)
 }
 ```
 
-* **Pointer declaration:** Attach the asterisk to the variable name `int *p` instead of its type `int* p`, since C/C++ parses the pointer only to the first variable (making `int* p1, *p2, *p3, ...` necessary). 
+* **Pointer declaration:** Attach the asterisk to the variable name `int *p` instead of its type `int* p`, since C/C++ parses the pointer only to the first variable, which avoids weird situations such as `int* p1, *p2, *p3, ...`.
+
+* **Passing argument as a parameter:** Attach the reference sign to the variable name, as in `void foo(Robot &robot)`.
 
 * **Header guards:** All header files must start with a `#ifndef` guard in order to avoid prevent multiple inclusion. For example, a file "unball/src/foo/bar.h" must have the guard:
 
@@ -145,7 +147,7 @@ switch (bar)
 }
 ```
 
-* **Classes:** Define the public methods first, then the private attributes. Write getters and setters to the attributes when necessary. Use half-indentation for the `public:` and `private:` keywords. Empty methods may be inlined.
+* **Classes:** Define the public methods first, then the private attributes. Alls keep methods before variables. Write getters and setters to the attributes when necessary. Use half-indentation for the `public:` and `private:` keywords. Empty methods may be inlined.
 
 ```
 class MyClass : public OtherClass
