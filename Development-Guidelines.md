@@ -167,6 +167,16 @@ class MyClass : public OtherClass
 };
 ```
 
+### Operators
+* **Increment and decrement operators:** Prefer the usage of pre-increment `++i` than post-increment `i++`, since pre-increment is never less efficient than post-increment and usually more efficient. The same principle applies to decrement. Avoid constructions such as `int x = i++;`, preferring splitting into two different operations `int x = i; ++i;`.
+* **Ternary operator:** It's permitted to use the ternary operator in case the boolean comparison is simple, such as `int x = (y == 0 and z == 0) ? 1 : 0;`. Never use the ternary operator for complex comparisons.
+* **Boolean operators:** Prefer to use the C++ style boolean operators `and`, `or` and `not` than the C style `&&`, `||` and `!`, since it enhances the readability of the code.
+
+### Functions and methods
+* **Do one thing only:** Each function and method must do one thing and one thing only, which must be explicit in it's name. Do not be afraid of breaking a function into many others. Do not be afraid of one line functions that simply give a better name for something else.
+* **Size:** It is strongly encouraged that a function or method have less than 45 lines.
+* **Return:** Do not wrap trivial return values with parentheses, such as `return 0` or `return position`, but do wrap when returning expressions, such as `return (x == 0 and y == 1)`.
+
 ### Naming
 * **Class:** Should be cased starting with capital letter. Usually, classes names are composed by nouns. Example: `class Robot`
 * **Class variables:** Should be lowercase with underscores, including a trailing underscore. Do not use `this->` to reference a class variable. Example: `float wheel_size_`
@@ -190,7 +200,7 @@ class MyClass : public OtherClass
  *
  * @attention Copyright (C) 2014 UnBall Robot Soccer Team
  *
- * @brief  <small description of the file purpose>
+ * @brief <small description of the file purpose>
  *
  * <detailed description which may contain examples and test cases>
  */
@@ -306,6 +316,8 @@ After committing, there is one last step necessary to upload your modifications 
 
 ### Version control guidelines
 * **Commits:** Should be small and change only one thing in the project. It is better to have hundreds of small commits, that are easily reverted if anything goes wrong, than few colossal commits that changes several files at the same time.
+* **Branches:** The project must have version branches, such as `v1.0.0`, `v1.1.3` and `v1.2.1`. The main branch must have code that can be used officially by the team in competitions or demonstrations. When fixing bugs, create a new branch for the hot fix and merge it to the version branch later. The [Git documentation](http://git-scm.com/book/en/Git-Branching-What-a-Branch-Is) is pretty good in explaining how the branch system works and to use it.
+* **Version number:** The code version number is composed by three numbers. The first one is the main version, which increases only after major architectural changes and need not be backwards compatible with the previous versions. The second one is the major version, which increases after changing big parts of the code or introducing new major features, however, maintaining backwards compatibility with previous versions. The last number is the minor version, which increases after correcting bugs or introducing new minor features.
 * **Log messages:** Make the log messages clear and instructive. Any developer should be able to understand what was changed and why by only reading the log.
 * **Never commit broken code:** Your code must have passed all tests and yield zero warnings before it can be committed to the project.
 * **Always pull the latest changes before start working on the project:** This will avoid merge conflicts.
@@ -316,9 +328,22 @@ After committing, there is one last step necessary to upload your modifications 
 * [GitHub for beginners](http://readwrite.com/2013/09/30/understanding-github-a-journey-for-beginners-part-1)
 
 ## Issue tracking
+The GitHub issue system is the preferred way for tracking bugs, proposing enhancements and check each programmer tasks. GitHub provides a really good [article](https://guides.github.com/features/issues/) which explains the issue tracking system.
+
+* When creating an issue, select the proper labels that reflects the issue's nature. For example, an issue called "Optimize HSV color segmentation" may have the labels "vision" and "enhancement".
+* When working on an issue, put yourself in the issue's assignee list.
+* Closes the issue after it is solved.
+* When committing code to the repository, reference the issue in the commit message by using the # sign and using the issue number. Use the keywords `Close`, `Fixes` or `Solves` followed by the issue number.  For instance `Replacing the OpenCV morphologyEx by my own function, which runs faster. Fixes #32`.
 
 ## Code review
+Code reviews are the chance to ensure consistency and efficiency in the system. They should be done regularly, e.g. monthly or every two months, and count with the effort of the whole team.
+
+* Code reviews can be conducted remotely but, preferably, the whole team should be in the same place to take major decisions faster.
+* A code review may have a focus theme. For example: code consistency, documentation, performance or design.
+* Preferably, a project design review takes place before the code review. In the project design review, the team may take architectural decisions and change the software project.
+* If necessary, open a new branch for the code review and merge it to the main branch when finished.
 
 ## References
 * [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
+* [PCL Style Guide] (http://www.pointclouds.org/documentation/advanced/pcl_style_guide.php)
 * CMU Tartan Racing Guidelines
