@@ -105,7 +105,7 @@ include/unball/foo/bar.hpp
 #include <unball/foo/public/bar.h>
 ```
 
-* **Single-line conditionals and loops:** Braces should be omitted if the block has only one line. However, a if-else that any condition have more than one line must use braces Example:
+* **Single-line conditionals and loops:** Braces should be omitted if the block has only one line. However, a if-else that any condition have more than one line must use braces. Do not put an if statement in the same line as `if (x < 0) x = 0;`. Example:
 
 ```
 if (x < 0)
@@ -145,6 +145,17 @@ switch (bar)
         std::cout << "Error: bar case not found." << std::endl;
         break;
 }
+```
+
+* **Enumerations:** Each part must go in a different line.
+```
+enum State
+{
+    Stop,
+    Run,
+    Pause,
+    Return
+};
 ```
 
 * **Classes:** Define the public methods first, then the private attributes. Alls keep methods before variables. Write getters and setters to the attributes when necessary. Use half-indentation for the `public:` and `private:` keywords. Empty methods may be inlined.
@@ -345,5 +356,6 @@ Code reviews are the chance to ensure consistency and efficiency in the system. 
 
 ## References
 * [Google C++ Style Guide](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml)
+* [ROS C++ Style Guide](http://wiki.ros.org/CppStyleGuide)
 * [PCL Style Guide] (http://www.pointclouds.org/documentation/advanced/pcl_style_guide.php)
 * CMU Tartan Racing Guidelines
