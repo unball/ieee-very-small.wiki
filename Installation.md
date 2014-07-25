@@ -45,5 +45,5 @@ source <unball dir path>/software/devel/setup.sh
 # Installing OpenCV
 TODO
 
-# Installing Kinect
+# Installing Freenect
 TODO
