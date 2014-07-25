@@ -28,20 +28,7 @@ Initialize `rosdep`
 sudo rosdep init
 rosdep update
 ```
-
-Setup environment variables
-```
-echo "# ROS environment variables" >> ~/.bashrc
-echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
-source ~/.bashrc
-```
-
-References:
-
-[ROS installation guide](wiki.ros.org/hydro/Installation/Ubuntu)
-
-## Environment variables
-Append to `~/.bashrc`
+In order to setup environment variables, append the following to `~/.bashrc`
 
 ```
 # Sourcing ROS environment variables
@@ -50,6 +37,10 @@ source /opt/ros/hydro/setup.bash
 # Sourcing UnBall environment variables
 source <unball dir path>/software/devel/setup.sh
 ```
+
+## References:
+
+[ROS installation guide](wiki.ros.org/hydro/Installation/Ubuntu)
 
 # Installing OpenCV
 TODO
