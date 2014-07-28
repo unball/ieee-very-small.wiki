@@ -24,7 +24,28 @@ If a node is performing several tasks, the developers are allowed to break it in
 * **control**: Sends commands to the robots using the communication drivers.
 * **simulation**: Uses Gazebo to simulate a game for strategy validation. It communicates directly with the strategy node.
 
-Every module should have one subdirectory in the `src` directory, containing the node and all necessary sources and header files. For instance, the vision module is in `unball/software/src/vision` and may have the files `vision_node.cpp`, `vision.cpp`, and `vision.hpp`.
+Every module should have one subdirectory in the `src` directory, containing the node and all necessary sources and header files. For instance, the vision module is in `unball/software/src/vision` and may have the files `vision_node.cpp`, `vision.cpp`, and `vision.hpp`. 
+
+### Module structure
+Each module should have a clear and well defined structure consisting of:
+* **A node with an infinite loop:**
+Each node should be a source file with `{module name}_node` in its name and `.cpp` extension, for example: `strategy_node.cpp`.
+This file must implement an infinite loop where it will call the `run()` method of the main class, and publish and receive messages, if any.
+Example for the infinite loop:
+```
+while (ros::ok())
+{
+    strategy.run();
+    
+    publishRobotsVelocities(publisher);
+    
+    ros::spinOnce();
+    loop_rate.sleep();
+}
+```
+* **Main class:**
+The main class should have a `run()` method, preferably with no arguments, to be called by the node file. 
+This method should run the whole algorithm of the module, which can be divided in other methods and classes, if necessary.
 
 ### Communication scheme
 While in online operation, i.e., when working with the robots, the message flow is camera -> vision -> strategy -> control.
