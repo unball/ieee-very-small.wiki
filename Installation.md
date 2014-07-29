@@ -43,7 +43,12 @@ In order to setup environment variables, append the following to `~/.bashrc`
 ```
 # Sourcing ROS environment variables
 source /opt/ros/hydro/setup.bash
+```
 
+## Configuring catkin workspace
+TODO
+
+```
 # Sourcing UnBall environment variables
 source <unball dir path>/software/devel/setup.sh
 ```
