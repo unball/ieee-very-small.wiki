@@ -13,9 +13,9 @@ This page will contain all design decisions that went into the creation of our r
 * [freenect_stack](http://wiki.ros.org/freenect_stack): Integration with Libfreenect
 
 ## Project structure
-The project is composed by several ROS nodes, each one executing one specific task. The nodes communicate to each other by publishing ROS topics and subscribing to them.
+The project is composed by several modules, each containing one ROS node that executes one specific task. The nodes communicate to each other by publishing ROS topics and subscribing to them.
 
-If a node is performing several tasks, the developers are allowed to break it into two or more pieces as long as it does not require to restructure other nodes.
+If a node or module is performing several tasks, the developers are allowed to break it into two or more pieces as long as it does not require to restructure other nodes.
 
 * **camera**: Connects to the camera drivers and publishes an image of the current view of the game.
 * **dummy_camera**: Sends images for testing purposes.
@@ -24,7 +24,7 @@ If a node is performing several tasks, the developers are allowed to break it in
 * **control**: Sends commands to the robots using the communication drivers.
 * **simulation**: Uses Gazebo to simulate a game for strategy validation. It communicates directly with the strategy node.
 
-Every module should have one subdirectory in the `src` directory, containing the node and all necessary sources and header files. For instance, the vision module is in `unball/software/src/vision` and may have the files `vision_node.cpp`, `vision.cpp`, and `vision.hpp`. 
+Each module should have one subdirectory in the `src/unball` directory, containing the node and all necessary sources and header files. For instance, the vision module is in `src/unball/vision` and may have the files `vision_node.cpp`, `vision.cpp`, and `vision.hpp`. 
 
 ### Module structure
 Each module should have a clear and well defined structure consisting of:
