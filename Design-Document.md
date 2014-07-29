@@ -48,9 +48,9 @@ The main class should have a `run()` method, preferably with no arguments, to be
 This method should run the whole algorithm of the module, which can be divided in other methods and classes, if necessary.
 
 ### Communication scheme
-While in online operation, i.e., when working with the robots, the message flow is camera -> vision -> strategy -> control.
+While in online operation, i.e., when working with the robots, the message flow is `camera -> vision -> strategy -> control`.
 
-In offline mode, messages flow in the pipe strategy <-> simulation.
+In offline mode, messages flow in the pipe `strategy <-> simulation`.
 
 ### Messages structure
 In order to facilitate improvements and readability, each node should have its own message type instead of building workarounds with standard messages. For instance, a strategy message containing robots linear and angular velocities should be
