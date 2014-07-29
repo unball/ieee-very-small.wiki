@@ -14,7 +14,7 @@ Installing Ubuntu is straightforward and should not represent any difficulty. Th
 
 # Installing ROS
 
-Add the ROS Debian packages source
+Add the ROS Debian packages source for Ubuntu 13.04 (Raring).
 ```
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu raring main" > /etc/apt/sources.list.d/ros-latest.list'
 ```
