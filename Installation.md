@@ -9,7 +9,8 @@ Installing Ubuntu is straightforward and should not represent any difficulty. Th
 4. The Ubuntu installation script must have initialized. Choose the preferred language, mark to download updates while installing and install third-party software and to erase the current disk. You may also manually create partitions and allocate space in disk according to your preferences.
 5. The installation will also require you geographic location and keyboard layout. The keyboard layout need not be the same as the selected language. For instance, if you bought your laptop in the United States, the preferred language may be Brazilian Portuguese and the keyboard layout English (US, alternative international) to allow typing accents.
 6. Afterwards, the installation will ask your name, the computer's name (for network identification), an username and password. Do not forget this password, since it will also be the superuser password (unless changed).
-7. Finally, Ubuntu will be installed.
+7. Finally, Ubuntu will be installed. This step requires to reboot the machine when finished.
+8. Update all packages to its last version. You can either use the Update Manager or the commands `sudo apt-get update` and `sudo apt-get upgrade`.
 
 # Installing ROS
 
