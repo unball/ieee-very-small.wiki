@@ -259,6 +259,21 @@ for (int i = 0; i < result->size(); ++i)
 // TODO(matheus.v.portela@gmail.com): Use a "*" here for concatenation operator.
 ```
 
+### Useful Doxygen tags
+For file comments:
+* `@file`: Indicates that a comment block contains documentation for a source or header file.
+* `@author`: The creator of the file and everyone that modified it throughout history. Each new author should be appended to the end of the authors list.
+* `@date`: Date of creation of the file.
+* `@copyright`: UnBall copyright message.
+* `@brief`: Small one or two lines description
+* `@details`: Big description.
+
+For functions and methods:
+* `@param`: Explains the purpose of the parameters in a method. May have multiple parameters in one tag if they are strongly correlated, such as `@param x,y,z Coordinates of the position in 3D space`.
+* `@return`: What is the function returning, such as `@return The 3D coordinates in cylindrical form`.
+* `@attention`: Any special attention before using the method. For example: `@attention: This method must be called after ROS is initialized`.
+* `@warning`: Use when the usage of the method that might break the code. For example: `@warning: Using this method with special_rotation may cause screen freeze`.
+
 ## Unit testing
 Unit tests are small, simple tests written by the developer while writing a particular class or function.  Each individual test exercises a class method or function using a set of “interesting” inputs.  The objective is to verify that the class method or function being tested produces the correct state changes or output for the provided set of inputs.
 
