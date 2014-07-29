@@ -3,7 +3,7 @@ Ubuntu is the Linux distribution adopted by the UnBall Soccer Team because it's 
 
 Installing Ubuntu is straightforward and should not represent any difficulty. The steps below are guidelines for a basic installation.
 
-1. A distribution of Ubuntu Desktop can be downloaded directly from the [official website](http://www.ubuntu.com/download/desktop). It is recommended to get the latest x.04 version a few months after its release, so as the development team can fix all discovered bugs.
+1. A distribution of Ubuntu Desktop can be downloaded directly from the [official website](http://www.ubuntu.com/download/desktop). It is recommended to get Ubuntu 13.04 (Raring version), since ROS can be easily installed through `apt-get`.
 2. Burn the `.iso` image either in a CD-ROM, DVD-ROM or flash drive. If you decide to use the flash drive approach, take a look in [this tutorial on how to create a bootable USB stick on Windows](http://www.ubuntu.com/download/desktop/create-a-usb-stick-on-windows).
 3. Put the media in your computer and check whether the device comes first in the BIOS boot order. Take a look in [this tutorial to learn how to change the boot order](http://www.howtogeek.com/129815/beginner-geek-how-to-change-the-boot-order-in-your-computers-bios/).
 4. The Ubuntu installation script must have initialized. Choose the preferred language, mark to download updates while installing and install third-party software and to erase the current disk. You may also manually create partitions and allocate space in disk according to your preferences.
