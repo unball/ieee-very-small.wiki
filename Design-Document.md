@@ -61,9 +61,47 @@ float32[6] rot_vel
 
 In contrast, one should not try appending these velocities to a string, separating by comma.
 
-All message description files must have `.msg` extension and be placed in the `src/msg` directory.
+All message description files must have `.msg` extension and be placed in the `msg/` directory.
 
 ### Launch files
 It may be useful to have launch files, which can start multiple nodes at the same time. Then, for example, instead of running dummy camera, vision, and strategy one by one in different terminals, one can launch `roslaunch unball dummy_vision_strategy.launch`.
 
-All launch files must have `.launch` extension and be placed in the `src/launch` directory.
+All launch files must have `.launch` extension and be placed in the `launch/` directory.
+
+### Configuration files
+Every module may require a configuration file, with parameters that are evaluated in run time (instead of compilation time). By default, ROS uses [YAML format](http://en.wikipedia.org/wiki/YAML) for configuration files. An example of configuration file is presented below.
+
+```
+vision:
+    # Indicates whether the vision module will process RGB images or ignore them.
+    # true: process RGB images.
+    # false: ignore RGB images.
+    using_rgb: true
+
+    # Indicates whether the vision module will process depth images or ignore them.
+    # true: process depth images.
+    # false: ignore depth images.
+    using_depth: true
+
+    segmenter:
+        # Show trackbars to manually set the minimum saturation and value for HSV segmentation.
+        # true: Show trackbars.
+        # false: Don't show trackbars.
+        hsv_adjust: false
+
+        # Minimum saturation for HSV segmentation.
+        hsv_min_s: 100
+
+        # Minimum value for HSV segmentation.
+        hsv_min_v: 190
+```
+
+Configurations are loaded in `launch` files by using the `rosparam` tag. For instance: `<rosparam command="load" file="$(find unball)/config/vision.yaml" />`.
+
+The C++ method `ros::param::get` is used to fetch a configuration value and store it into a variable, maintaining the variable type. For example:
+```
+bool using_rgb;
+ros::param::get("/vision/using_rgb", using_rgb);
+```
+
+All configuration files must have `.yaml` extension and be placed in the `config/` directory.
