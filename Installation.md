@@ -56,11 +56,11 @@ TODO
 
 [ROS installation guide](wiki.ros.org/hydro/Installation/Ubuntu)
 
+# Cloning and configuring UnBall software
+TODO
+
 # Installing OpenCV
 TODO
 
 # Installing Freenect
-TODO
-
-# UnBall code
 TODO
