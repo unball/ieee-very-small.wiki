@@ -43,7 +43,7 @@ rosdep update
 In order to setup environment variables, append the following to `~/.bashrc`
 ```
 # Sourcing ROS environment variables
-source /opt/ros/hydro/setup.bash
+source /opt/ros/indigo/setup.bash
 ```
 
 ## Configuring catkin workspace
