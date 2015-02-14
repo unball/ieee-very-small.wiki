@@ -184,7 +184,15 @@ cd libfreenect/build/bin
 ./freenect-glview
 ```
 
-This program shows camera and depth sensor images, also allowing to control the Kinect motor via keyboard inputs.
+This program shows camera and depth sensor images, also allowing to control the Kinect motor via keyboard inputs. If this program runs successfully, Freenect is installed in your computer.
+
+## Installing Freenect ROS packages
+
+Finally, we install Freenect ROS packages to provide helper classes, methods and functions for Kinect control and communication to a ROS environment. Two packages are necessary in our project: `freenect_launch` and `freenect_camera`.
+
+```
+sudo apt-get install ros-indigo-freenect-camera ros-indigo-freenect-launch
+```
 
 ## Troubleshooting
 
