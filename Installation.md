@@ -213,6 +213,10 @@ After compilation, simply use `roslaunch` to run UnBall package. For instance:
 roslaunch unball unball_simulation.launch
 ```
 
+## Configuring vision data
+
+In order to run tests on the vision algorithm, it's necessary to place the camera testing videos from the UnBall Dropbox folder in `~/unball/software/data/`. If this directory does not exist, just create it.
+
 ## Troubleshooting
 
 When launching `unball_simulation.launch`, if the following problem occurs:
