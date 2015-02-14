@@ -134,4 +134,47 @@ chmod +x opencv.sh
 [Ubuntu Community - OpenCV](https://help.ubuntu.com/community/OpenCV)
 
 # Installing Freenect
-TODO
+
+Although Freenect is available in precompiled packages, these versions are out-of-date hence we'll manually install it. First, let's install the dependencies.
+
+```
+sudo apt-get install git-core cmake freeglut3-dev pkg-config build-essential libxmu-dev libxi-dev libusb-1.0-0-dev
+```
+
+Now, clone the current version from Freenect's Git repository, make and install it.
+
+```
+git clone git://github.com/OpenKinect/libfreenect.git
+cd libfreenect
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+sudo ldconfig
+```
+
+It's also necessary to configure Freenect to be used by non-root users. Do it by adding the current user to `video` user group.
+
+```
+sudo adduser $USER video
+```
+
+Create the file `/etc/udev/rules.d/51-kinect.rules` with the following contents:
+
+```
+# ATTR{product}=="Xbox NUI Motor"
+SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02b0", MODE="0666"
+# ATTR{product}=="Xbox NUI Audio"
+SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02ad", MODE="0666"
+# ATTR{product}=="Xbox NUI Camera"
+SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02ae", MODE="0666"
+# ATTR{product}=="Xbox NUI Motor"
+SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02c2", MODE="0666"
+# ATTR{product}=="Xbox NUI Motor"
+SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02be", MODE="0666"
+# ATTR{product}=="Xbox NUI Motor"
+SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02bf", MODE="0666"
+```
+
+Log out and back to test.
