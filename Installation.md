@@ -212,3 +212,24 @@ After compilation, simply use `roslaunch` to run UnBall package. For instance:
 ```
 roslaunch unball unball_simulation.launch
 ```
+
+## Troubleshooting
+
+When launching `unball_simulation.launch`, if the following problem occurs:
+
+```
+Warning [ModelDatabase.cc:334] Getting models from[http://gazebosim.org/models/]. This may take a few seconds.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Warning [gazebo.cc:215] Waited 1seconds for namespaces.
+Error [gazebo.cc:220] Waited 11 seconds for namespaces. Giving up.
+Error [Node.cc:90] No namespace found
+```
+try replacing `http://gazebosim.org/models` by `http://old.gazebosim.org/models` in both `/usr/share/gazebo-2.2/setup.sh` and `/usr/share/gazebo/setup.sh`. This problem occurs due to incompatibility issues across Gazebo versions.
