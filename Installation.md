@@ -67,27 +67,6 @@ Whenever you clone a new ROS package to your machine, just symbolic link its dir
 
 [ROS installation guide](wiki.ros.org/hydro/Installation/Ubuntu)
 
-# Cloning and configuring UnBall software
-First of all, it's necessary to install `git` for it doesn't come packaged with Ubuntu.
-
-```
-sudo apt-get install git
-```
-
-Then, clone the repository to the `unball` folder.
-
-```
-git clone https://github.com/unball/ieee-very-small.git unball
-```
-
-Finally, let's create a symbolic link to the configured catkin workspace in order to make it properly build our package. Make sure the paths are correctly configured.
-
-```
-ln -s ~/unball/software/ ~/catkin_ws/src/unball
-```
-
-By this time, you should be able to run `catkin_make` in your catkin workspace (although it should probably fail without the necessary packages).
-
 # Installing OpenCV
 
 That computers without a NVidia GPU must first install `ocl-icd-libopencl1` so as OpenCV does not install NVidia packages. Simply run:
@@ -201,3 +180,35 @@ If your Kinect is not recognized, run `lsusb` and check whether all `Microsoft C
 ## References
 
 [OpenKinect Project - Getting Started](http://openkinect.org/wiki/Getting_Started#Ubuntu_Manual_Install)
+
+# Compiling and running UnBall software
+First of all, it's necessary to install `git` for it doesn't come packaged with Ubuntu.
+
+```
+sudo apt-get install git
+```
+
+Then, clone the repository to the `unball` folder.
+
+```
+git clone https://github.com/unball/ieee-very-small.git ~/unball
+```
+
+Finally, let's create a symbolic link to the configured catkin workspace in order to make it properly build our package. Make sure the paths are correctly configured.
+
+```
+ln -s ~/unball/software/ ~/catkin_ws/src/unball
+```
+
+By this time, you should be able to compile the UnBall source code. This is easy done in your catkin workspace.
+
+```
+cd ~/catkin_ws
+catkin_make
+```
+
+After compilation, simply use `roslaunch` to run UnBall package. For instance:
+
+```
+roslaunch unball unball_simulation.launch
+```
