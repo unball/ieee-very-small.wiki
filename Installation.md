@@ -131,7 +131,7 @@ chmod +x opencv.sh
 
 ## References
 
-[Ubuntu Community - OpenCV](https://help.ubuntu.com/community/OpenCV).
+[Ubuntu Community - OpenCV](https://help.ubuntu.com/community/OpenCV)
 
 # Installing Freenect
 TODO
