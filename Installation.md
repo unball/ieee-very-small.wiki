@@ -177,4 +177,19 @@ SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02be", MODE="0666"
 SUBSYSTEM=="usb", ATTR{idVendor}=="045e", ATTR{idProduct}=="02bf", MODE="0666"
 ```
 
-Log out and back to test.
+By this time, Freenect should be up and running. In order to test, log out and back again, connect the Kinect to the computer and run one of the test programs:
+
+```
+cd libfreenect/build/bin
+./freenect-glview
+```
+
+This program shows camera and depth sensor images, also allowing to control the Kinect motor via keyboard inputs.
+
+## Troubleshooting
+
+If your Kinect is not recognized, run `lsusb` and check whether all `Microsoft Crop. Xbox NUI Camera`, `Microsoft Crop. Xbox NUI Motor` and `Microsoft Crop. Xbox NUI Audio` are present in the list. If only the motor is recognized, probably the Kinect doesn't have enough power to feed all of its sensors, indicating some problem with the power supply. You can also try connecting first the Kinect USB to the computer and, then, to the power supply.
+
+## References
+
+[OpenKinect Project - Getting Started](http://openkinect.org/wiki/Getting_Started#Ubuntu_Manual_Install)
