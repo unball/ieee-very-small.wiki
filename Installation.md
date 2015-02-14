@@ -89,7 +89,14 @@ ln -s ~/unball/software/ ~/catkin_ws/src/unball
 By this time, you should be able to run `catkin_make` in your catkin workspace (although it should probably fail without the necessary packages).
 
 # Installing OpenCV
-TODO
+
+Installing OpenCV in Ubuntu can be easily done by following [this tutorial](https://help.ubuntu.com/community/OpenCV).
+
+Note that computers without a NVidia GPU must first install `ocl-icd-libopencl1` so as OpenCV does not install NVidia packages. Simply run:
+
+```
+sudo apt-get install ocl-icd-libopencl1
+```
 
 # Installing Freenect
 TODO
