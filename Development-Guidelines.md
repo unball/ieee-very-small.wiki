@@ -27,7 +27,7 @@ All coding, documentation, tutorials, and any other materials should be written 
 
 ### Formating
 * **Identation:** Indent 4 spaces at a time and use spaces only.
-* **Line Length:** Each line should be 120 characters long.
+* **Line Length:** Each line should be at most 120 characters long.
 * **Whitespaces:** Avoid unnecessary whitespaces whenever possible. Follow English language conventions for spacing. Do not put space between a function name, its parenthesis, and variables. Do not put trailing spaces to align comments or variables assignments. Example:
 
 ```
